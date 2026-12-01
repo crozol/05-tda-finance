@@ -23,7 +23,11 @@ on leakage-free folds, with every test fixed before the market data were used.
 - **Replication of Gidea & Katz (2018).** The rise in the low-frequency power of the landscape norms
   before Lehman replicates (Kendall τ = 0.89; theirs 1.00), but realised volatility rises as much
   (τ = 0.99); before the dot-com peak neither rises (Section 5).
-- **Study 2 — early warning,** pre-registered on 2026-11-24: *running* (Section 6).
+- **Study 2 — early warning,** pre-registered on 2026-11-24. The test has power (16 of 20 heavy-tailed
+  synthetic markets; 4 needed), and on market data finds no evidence that topology adds early warning
+  to volatility and the correlation and covariance spectra (Monte Carlo p = 0.08). Unlike the
+  synthetic markets, the baselines rank the windows before a peak below calm ones (ROC-AUC 0.29)
+  (Section 6).
 
 ![The TDA pipeline on a calm and a crisis window](figures/pipeline.png)
 
@@ -253,7 +257,11 @@ and the low-frequency spectral density; Kendall's τ of each over the 250 tradin
 
 ## 6 · Study 2 — early warning
 
-Plan fixed on 2026-11-24, before any result: [docs/early-warning-plan.md](docs/early-warning-plan.md).
+Plan fixed on 2026-11-24, before any result, and archived (version 0.3.0,
+[doi:10.5281/zenodo.24503907](https://doi.org/10.5281/zenodo.24503907)):
+[docs/early-warning-plan.md](docs/early-warning-plan.md).
+
+### 6.1 · Design
 
 - **Question:** do the windows that end shortly before the peak of a large drawdown differ from calm
   windows in their topology more than in volatility and correlation?
@@ -268,7 +276,56 @@ Plan fixed on 2026-11-24, before any result: [docs/early-warning-plan.md](docs/e
   synthetic null markets (Monte Carlo), with power measured beforehand on heavy-tailed synthetic
   markets.
 
-*Running: calibration on synthetic markets, then one run on market data.*
+### 6.2 · Calibration on synthetic markets
+
+Before any market data (`scripts/early_warning.py`):
+
+- **Size:** tested against the other 98, 4 of the 99 null markets reach p ≤ 0.05 (0.04).
+- **Power:** p ≤ 0.05 in 16 of 20 heavy-tailed synthetic markets (4 needed for the test to have
+  power), and in 12 of 20 in the positive control, where only the tails of the pre-peak days change.
+
+### 6.3 · Result on market data
+
+Run once, on 2026-12-01. **No evidence that topology adds early warning to the baselines**
+(Figure 10).
+
+- Adding topology lowers the class-balanced log-loss by S = 0.066 on average, but 7 of the 99 null
+  markets do at least as well (Monte Carlo p = 0.08).
+- Its gain in ROC-AUC exceeds the spread over the seeds in none of the nine held-out episodes; the
+  mean ΔAUC is −0.026, positive only for 2007 (+0.012 ± 0.029).
+
+| Held-out drawdown (peak) | ROC-AUC, baselines | ΔAUC with topology |
+|---|---|---|
+| 1998-07-17 | 0.29 | −0.014 ± 0.021 |
+| 2000-03-24 | 0.26 | −0.054 ± 0.048 |
+| 2007-10-09 | 0.24 | +0.012 ± 0.029 |
+| 2010-04-23 | 0.67 | −0.052 ± 0.029 |
+| 2011-04-29 | 0.69 | −0.059 ± 0.029 |
+| 2018-09-20 | 0.12 | −0.021 ± 0.051 |
+| 2020-02-19 | 0.05 | −0.018 ± 0.029 |
+| 2022-01-03 | 0.09 | −0.011 ± 0.037 |
+| 2025-02-19 | 0.18 | −0.019 ± 0.028 |
+
+*Random forest, mean ± standard deviation over 10 seeds.*
+
+Reported, counting for nothing:
+
+- Walk-forward (8 scorable episodes): p = 0.19 against 20 null markets, ΔAUC −0.007.
+- The standardised topology of version 0.1 (dimensions 0 and 1, against volatility and the
+  correlation spectrum): p = 0.048, the smallest possible against 20 null markets, but ΔAUC −0.031,
+  ahead by more than its spread in 3 of 9 episodes.
+- Logistic regression in place of the forest: S = −0.018, ΔAUC −0.034.
+
+![Study 2: calibration and market result](figures/early_warning.png)
+
+### 6.4 · What the market result says
+
+- **The market question is unlike the synthetic one.** The synthetic pre-peak regime was set so
+  that the baselines reach a ROC-AUC near 0.7 (5–95 % range 0.56–0.83 over the null markets); on the
+  market they reach 0.29, below 0.5 in 7 of the 9 episodes: they rank the windows before a peak below
+  the calm ones.
+- The test is powered for synthetic markets, so *no evidence* here is not proof that topology
+  carries no early warning before real drawdowns.
 
 ## 7 · Limitations
 
