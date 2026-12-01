@@ -384,8 +384,72 @@ def rebound() -> None:
     _save(fig, "rebound.png")
 
 
+# ------------------------------------------------------------------ study 2: early warning
+
+def early_warning() -> None:
+    """Study 2: the Monte Carlo test of the primary comparison, and the baselines on market data."""
+    import glob
+
+    import matplotlib.pyplot as plt
+
+    def primary_s(scenario: str) -> np.ndarray:
+        files = sorted(glob.glob(f"results/early_warning/{scenario}/seed_*.json"))
+        return np.array([json.loads(Path(f).read_text())["comparisons"]["primary"]["S"] for f in files])
+
+    s = {sc: primary_s(sc) for sc in ("null", "heavy-tailed", "tails-only")}
+    summary = json.loads(Path("results/early_warning.json").read_text())["comparisons"]["primary"]
+    market = json.loads(Path("results/early_warning/market.json").read_text())
+    s_market, p_market = summary["market"]["S"], summary["market"]["p"]
+    # p = (1 + #{null >= S}) / 100 <= 0.05 needs S above the fifth largest of the 99 null values
+    critical = np.sort(s["null"])[-5]
+    style()
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(11.5, 4.4), gridspec_kw={"width_ratios": [1.25, 1]})
+
+    a1.hist(s["null"], bins=24, color=FG_1, alpha=0.55, label=f"null, Gaussian ({len(s['null'])})")
+    top = a1.get_ylim()[1]
+    rng = np.random.default_rng(0)
+    for sc, color, y in (("heavy-tailed", AMBER, 1.12), ("tails-only", GREEN, 1.28)):
+        k = summary[f"power {sc}"]["k"]
+        a1.plot(s[sc], top * (y + 0.03 * rng.standard_normal(len(s[sc]))), "o", ms=5, color=color,
+                alpha=0.85, label=f"{sc}: p ≤ 0.05 in {k} of {len(s[sc])}")
+    a1.axvline(critical, color=FG_1, lw=0.9, ls="--", alpha=0.8)
+    a1.text(critical, top * 1.0, "  p ≤ 0.05 beyond", fontsize=8.5, color=FG_1, va="top")
+    a1.axvline(s_market, color=CYAN, lw=2.0)
+    a1.annotate(f"market: S = {s_market:+.3f}, p = {p_market:.2f}", xy=(s_market, top * 0.78),
+                xytext=(critical + 0.012, top * 0.78), va="center", fontsize=9, color=CYAN,
+                fontweight="bold", arrowprops=dict(arrowstyle="->", color=CYAN, lw=1.2))
+    a1.set_ylim(0, top * 1.45)
+    a1.set_yticks([])
+    a1.set_xlabel("S: mean decrease in class-balanced log-loss when topology is added")
+    a1.set_title("Calibrated on synthetic markets, run once", loc="left")
+    a1.legend(loc="center right", bbox_to_anchor=(1.0, 0.27), fontsize=8.5)
+
+    blocks = [b for b in market["comparisons"]["primary"]["blocks"] if b["scorable"]]
+    years = [market["episodes"][b["episode"]][0][:4] for b in blocks]
+    x = np.arange(len(blocks))
+    lo, hi = summary["market"]["null AUC control, 5-95 %"]
+    a2.axhspan(lo, hi, color=FG_1, alpha=0.12, lw=0, label="synthetic nulls: 5–95 % range of the mean")
+    a2.axhline(0.5, color=FG_1, lw=0.8, ls="--", alpha=0.6)
+    a2.plot(x, [b["AUC control"] for b in blocks], "o", ms=7, color=CYAN, label="baselines")
+    a2.plot(x + 0.18, [b["AUC combined"] for b in blocks], "o", ms=6, color=PURPLE, mfc=BG_AXES, mew=1.5,
+            label="baselines + topology")
+    a2.axhline(summary["market"]["AUC control"], color=CYAN, lw=1.0, alpha=0.7)
+    a2.text(len(blocks) - 0.5, summary["market"]["AUC control"] + 0.02,
+            f"mean {summary['market']['AUC control']:.2f}", fontsize=8.5, color=CYAN, ha="right")
+    a2.set_xticks(x, years, fontsize=9)
+    a2.set_xlim(-0.6, len(blocks) - 0.3)
+    a2.set_ylim(0, 1)
+    a2.set_xlabel("held-out drawdown (year of the peak)")
+    a2.set_ylabel("ROC-AUC on the held-out episode")
+    a2.set_title("Market data, episode by episode", loc="left")
+    a2.legend(loc="upper center", bbox_to_anchor=(0.5, -0.18), ncol=3, fontsize=8.5)
+    fig.suptitle("Study 2, early warning: the test has power; on market data, no evidence",
+                 x=0.06, ha="left", y=1.02, fontsize=13, fontweight="bold")
+    _save(fig, "early_warning.png")
+
+
 FIGURES = {"pipeline": pipeline, "leakage": leakage, "calibration": calibration, "market": market,
-           "power": power, "before_after": before_after, "rebound": rebound}
+           "power": power, "before_after": before_after, "rebound": rebound, "early_warning": early_warning}
 
 
 if __name__ == "__main__":
