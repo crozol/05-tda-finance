@@ -1,0 +1,327 @@
+{
+ "scenario": "heavy-tailed",
+ "seed": 114,
+ "n_windows": 1748,
+ "n_positive": 108,
+ "n_negative": 1023,
+ "comparisons": {
+  "primary": {
+   "S": 0.13413111375906925,
+   "dAUC": 0.03778860623222651,
+   "wins": 5,
+   "scorable": 9,
+   "AUC control": 0.9419469478657572,
+   "blocks": [
+    {
+     "episode": 0,
+     "scorable": true,
+     "n_positive": 12,
+     "n_negative": 310,
+     "dLL": -0.07317421587131881,
+     "dAUC": -0.007473118279569901,
+     "AUC control": 0.9868817204301076,
+     "AUC combined": 0.9794086021505377,
+     "dAUC sd": 0.0028612164864127002
+    },
+    {
+     "episode": 1,
+     "scorable": true,
+     "n_positive": 12,
+     "n_negative": 56,
+     "dLL": 0.7260081173878822,
+     "dAUC": 0.23556547619047624,
+     "AUC control": 0.6941964285714286,
+     "AUC combined": 0.9297619047619048,
+     "dAUC sd": 0.012579075593784888
+    },
+    {
+     "episode": 2,
+     "scorable": true,
+     "n_positive": 12,
+     "n_negative": 165,
+     "dLL": 0.10289941136013318,
+     "dAUC": 0.013636363636363658,
+     "AUC control": 0.9818686868686868,
+     "AUC combined": 0.9955050505050504,
+     "dAUC sd": 0.0015429547794464328
+    },
+    {
+     "episode": 3,
+     "scorable": true,
+     "n_positive": 12,
+     "n_negative": 9,
+     "dLL": 0.0052375306539141795,
+     "dAUC": 0.0,
+     "AUC control": 1.0,
+     "AUC combined": 1.0,
+     "dAUC sd": 0.0
+    },
+    {
+     "episode": 4,
+     "scorable": true,
+     "n_positive": 12,
+     "n_negative": 141,
+     "dLL": -0.021574560008226617,
+     "dAUC": 0.012234042553191493,
+     "AUC control": 0.9088652482269504,
+     "AUC combined": 0.9210992907801419,
+     "dAUC sd": 0.00611066526031341
+    },
+    {
+     "episode": 5,
+     "scorable": true,
+     "n_positive": 12,
+     "n_negative": 162,
+     "dLL": 0.01861944282639467,
+     "dAUC": -0.00030864197530866555,
+     "AUC control": 0.9996913580246913,
+     "AUC combined": 0.9993827160493828,
+     "dAUC sd": 0.0004969607937651079
+    },
+    {
+     "episode": 6,
+     "scorable": true,
+     "n_positive": 12,
+     "n_negative": 29,
+     "dLL": 0.3072718766929675,
+     "dAUC": 0.0824712643678161,
+     "AUC control": 0.910632183908046,
+     "AUC combined": 0.9931034482758619,
+     "dAUC sd": 0.008784104611578827
+    },
+    {
+     "episode": 7,
+     "scorable": true,
+     "n_positive": 12,
+     "n_negative": 39,
+     "dLL": 0.08236136960287292,
+     "dAUC": -0.0006410256410256387,
+     "AUC control": 1.0,
+     "AUC combined": 0.9993589743589745,
+     "dAUC sd": 0.00103214934089668
+    },
+    {
+     "episode": 8,
+     "scorable": true,
+     "n_positive": 12,
+     "n_negative": 112,
+     "dLL": 0.0595310511870039,
+     "dAUC": 0.004613095238095266,
+     "AUC control": 0.9953869047619047,
+     "AUC combined": 1.0,
+     "dAUC sd": 0.001254872087368438
+    }
+   ]
+  },
+  "walk-forward": {
+   "S": 0.15305250004522178,
+   "dAUC": 0.05053642607897354,
+   "wins": 5,
+   "scorable": 8,
+   "AUC control": 0.9128509835261085,
+   "blocks": [
+    {
+     "episode": 0,
+     "scorable": false
+    },
+    {
+     "episode": 1,
+     "scorable": true,
+     "n_positive": 12,
+     "n_negative": 56,
+     "dLL": 0.5732599313004385,
+     "dAUC": 0.1929315476190476,
+     "AUC control": 0.6457589285714286,
+     "AUC combined": 0.8386904761904763,
+     "dAUC sd": 0.03964694894532672
+    },
+    {
+     "episode": 2,
+     "scorable": true,
+     "n_positive": 12,
+     "n_negative": 165,
+     "dLL": 0.1379405717495492,
+     "dAUC": 0.03267676767676766,
+     "AUC control": 0.9346464646464646,
+     "AUC combined": 0.9673232323232324,
+     "dAUC sd": 0.009962717745607412
+    },
+    {
+     "episode": 3,
+     "scorable": true,
+     "n_positive": 12,
+     "n_negative": 9,
+     "dLL": 0.04448061797221585,
+     "dAUC": 0.0962962962962963,
+     "AUC control": 0.8944444444444446,
+     "AUC combined": 0.9907407407407407,
+     "dAUC sd": 0.03630973128358703
+    },
+    {
+     "episode": 4,
+     "scorable": true,
+     "n_positive": 12,
+     "n_negative": 141,
+     "dLL": -0.027385562118919172,
+     "dAUC": -0.009869976359338017,
+     "AUC control": 0.9265366430260047,
+     "AUC combined": 0.9166666666666666,
+     "dAUC sd": 0.003910944059313644
+    },
+    {
+     "episode": 5,
+     "scorable": true,
+     "n_positive": 12,
+     "n_negative": 162,
+     "dLL": 0.009184625775014886,
+     "dAUC": 0.0,
+     "AUC control": 1.0,
+     "AUC combined": 1.0,
+     "dAUC sd": 0.0
+    },
+    {
+     "episode": 6,
+     "scorable": true,
+     "n_positive": 12,
+     "n_negative": 29,
+     "dLL": 0.3233608491997107,
+     "dAUC": 0.08764367816091953,
+     "AUC control": 0.9060344827586206,
+     "AUC combined": 0.9936781609195402,
+     "dAUC sd": 0.010514606513457913
+    },
+    {
+     "episode": 7,
+     "scorable": true,
+     "n_positive": 12,
+     "n_negative": 39,
+     "dLL": 0.10404791529676047,
+     "dAUC": 0.0,
+     "AUC control": 1.0,
+     "AUC combined": 1.0,
+     "dAUC sd": 0.0
+    },
+    {
+     "episode": 8,
+     "scorable": true,
+     "n_positive": 12,
+     "n_negative": 112,
+     "dLL": 0.0595310511870039,
+     "dAUC": 0.004613095238095266,
+     "AUC control": 0.9953869047619047,
+     "AUC combined": 1.0,
+     "dAUC sd": 0.001254872087368438
+    }
+   ]
+  },
+  "standardised": {
+   "S": 0.14872555870610352,
+   "dAUC": 0.031658172994980055,
+   "wins": 5,
+   "scorable": 9,
+   "AUC control": 0.9463064961380638,
+   "blocks": [
+    {
+     "episode": 0,
+     "scorable": true,
+     "n_positive": 12,
+     "n_negative": 310,
+     "dLL": 0.07517546066155736,
+     "dAUC": 0.007741935483870976,
+     "AUC control": 0.9729301075268818,
+     "AUC combined": 0.9806720430107527,
+     "dAUC sd": 0.0014658139818407587
+    },
+    {
+     "episode": 1,
+     "scorable": true,
+     "n_positive": 12,
+     "n_negative": 56,
+     "dLL": 0.8573210416975096,
+     "dAUC": 0.32172619047619044,
+     "AUC control": 0.6427083333333333,
+     "AUC combined": 0.9644345238095238,
+     "dAUC sd": 0.01283083698026001
+    },
+    {
+     "episode": 2,
+     "scorable": true,
+     "n_positive": 12,
+     "n_negative": 165,
+     "dLL": 0.12321612835173405,
+     "dAUC": 0.0009090909090909149,
+     "AUC control": 0.999090909090909,
+     "AUC combined": 1.0,
+     "dAUC sd": 0.0003983892109830948
+    },
+    {
+     "episode": 3,
+     "scorable": true,
+     "n_positive": 12,
+     "n_negative": 9,
+     "dLL": 0.11708595979763774,
+     "dAUC": 0.0,
+     "AUC control": 1.0,
+     "AUC combined": 1.0,
+     "dAUC sd": 0.0
+    },
+    {
+     "episode": 4,
+     "scorable": true,
+     "n_positive": 12,
+     "n_negative": 141,
+     "dLL": -0.12992888305408554,
+     "dAUC": -0.03445626477541371,
+     "AUC control": 0.9526004728132389,
+     "AUC combined": 0.918144208037825,
+     "dAUC sd": 0.005857726384764722
+    },
+    {
+     "episode": 5,
+     "scorable": true,
+     "n_positive": 12,
+     "n_negative": 162,
+     "dLL": -0.023540221455453314,
+     "dAUC": -0.005246913580246903,
+     "AUC control": 1.0,
+     "AUC combined": 0.9947530864197531,
+     "dAUC sd": 0.0010790214487347673
+    },
+    {
+     "episode": 6,
+     "scorable": true,
+     "n_positive": 12,
+     "n_negative": 29,
+     "dLL": -0.08849719999329808,
+     "dAUC": -0.02183908045977011,
+     "AUC control": 0.9655172413793103,
+     "AUC combined": 0.9436781609195404,
+     "dAUC sd": 0.008481204452558873
+    },
+    {
+     "episode": 7,
+     "scorable": true,
+     "n_positive": 12,
+     "n_negative": 39,
+     "dLL": 0.2722080421274079,
+     "dAUC": 0.009615384615384614,
+     "AUC control": 0.9903846153846153,
+     "AUC combined": 1.0,
+     "dAUC sd": 0.0033785017736841423
+    },
+    {
+     "episode": 8,
+     "scorable": true,
+     "n_positive": 12,
+     "n_negative": 112,
+     "dLL": 0.13548970022192222,
+     "dAUC": 0.006473214285714224,
+     "AUC control": 0.9935267857142858,
+     "AUC combined": 1.0,
+     "dAUC sd": 0.0003594091454907814
+    }
+   ]
+  }
+ },
+ "seconds": 684.0
+}

@@ -1,0 +1,86 @@
+{
+ "n": {
+  "null": 99,
+  "heavy-tailed": 20,
+  "tails-only": 20
+ },
+ "comparisons": {
+  "primary": {
+   "n_null": 99,
+   "size": 0.04040404040404041,
+   "power heavy-tailed": {
+    "k": 16,
+    "n": 20
+   },
+   "power tails-only": {
+    "k": 12,
+    "n": 20
+   },
+   "market": {
+    "S": 0.0664548806313912,
+    "p": 0.08,
+    "dAUC": -0.026413635268096678,
+    "wins": 0,
+    "scorable": 9,
+    "AUC control": 0.2889950293782759,
+    "null AUC control, 5-95 %": [
+     0.5584146207268469,
+     0.8293815393021853
+    ]
+   }
+  },
+  "walk-forward": {
+   "n_null": 20,
+   "size": 0.05,
+   "power heavy-tailed": {
+    "k": 16,
+    "n": 20
+   },
+   "power tails-only": {
+    "k": 12,
+    "n": 20
+   },
+   "market": {
+    "S": 0.0540990233232284,
+    "p": 0.19047619047619047,
+    "dAUC": -0.007293529100431642,
+    "wins": 2,
+    "scorable": 8,
+    "AUC control": 0.3630198998876841,
+    "null AUC control, 5-95 %": [
+     0.5008195993370562,
+     0.7537170224433488
+    ]
+   }
+  },
+  "standardised": {
+   "n_null": 20,
+   "size": 0.05,
+   "power heavy-tailed": {
+    "k": 19,
+    "n": 20
+   },
+   "power tails-only": {
+    "k": 19,
+    "n": 20
+   },
+   "market": {
+    "S": 0.10508593166991413,
+    "p": 0.047619047619047616,
+    "dAUC": -0.03128566234208516,
+    "wins": 3,
+    "scorable": 9,
+    "AUC control": 0.3409324472165756,
+    "null AUC control, 5-95 %": [
+     0.5614343172984203,
+     0.7522319695278152
+    ]
+   }
+  }
+ },
+ "reading": {
+  "power needed (of n heavy-tailed datasets)": 4,
+  "has power": true,
+  "verdict": "no evidence that topology adds early warning to the baselines"
+ }
+}
