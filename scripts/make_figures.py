@@ -448,8 +448,47 @@ def early_warning() -> None:
     _save(fig, "early_warning.png")
 
 
+def early_warning_diagnostics() -> None:
+    """Study 2 after the result: per held-out drawdown, the ROC-AUC of volatility with no model and
+    of the forests of the two hypotheses declared before they were computed."""
+    import matplotlib.pyplot as plt
+
+    reb = json.loads(Path("results/early_warning_rebound.json").read_text())["blocks"]
+    era = json.loads(Path("results/early_warning_era.json").read_text())["blocks"]
+    years = [b["peak"][:4] for b in reb]
+    series = [
+        ("volatility, no model", [b["description"]["AUC of volatility, no model"]["all negatives"] for b in reb],
+         FG_0, "s", True),
+        ("forest on the baselines", [b["AUC, plan's training"]["baselines"] for b in reb], CYAN, "o", True),
+        ("… without the rebound negatives", [b["refit without the rebound negatives"]["AUC"] for b in reb],
+         CYAN, "o", False),
+        ("forest on volatility, era level", [b["forests"]["era-level volatility"] for b in era], PURPLE, "D", True),
+        ("forest on volatility, past year", [b["forests"]["past-year volatility"] for b in era], GREEN, "D", True),
+    ]
+    style()
+    fig, ax = plt.subplots(figsize=(11.5, 4.6))
+    x = np.arange(len(years))
+    for k in x[:-1]:
+        ax.axvline(k + 0.5, color=SPINE, lw=0.6, alpha=0.5)
+    for (label, vals, color, marker, filled), dx in zip(series, np.linspace(-0.3, 0.3, len(series))):
+        ax.plot(x + dx, vals, marker, ls="", ms=8 if marker == "s" else 7, color=color,
+                mfc=color if filled else BG_AXES, mew=1.6, label=label)
+    ax.axhline(0.5, color=FG_1, lw=0.9, ls="--", alpha=0.7)
+    ax.set_xticks(x, years)
+    ax.set_xlim(-0.6, len(years) - 0.4)
+    ax.set_ylim(-0.03, 1.03)
+    ax.grid(axis="x", visible=False)
+    ax.set_xlabel("held-out drawdown (year of the peak)")
+    ax.set_ylabel("ROC-AUC on the held-out episode")
+    ax.set_title("Why the baselines point the wrong way: two hypotheses, declared before they were computed",
+                 loc="left", pad=12)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.16), ncol=3, fontsize=8.5)
+    _save(fig, "early_warning_diagnostics.png")
+
+
 FIGURES = {"pipeline": pipeline, "leakage": leakage, "calibration": calibration, "market": market,
-           "power": power, "before_after": before_after, "rebound": rebound, "early_warning": early_warning}
+           "power": power, "before_after": before_after, "rebound": rebound, "early_warning": early_warning,
+           "early_warning_diagnostics": early_warning_diagnostics}
 
 
 if __name__ == "__main__":
