@@ -486,9 +486,44 @@ def early_warning_diagnostics() -> None:
     _save(fig, "early_warning_diagnostics.png")
 
 
+def early_warning_circular() -> None:
+    """Study 2 after the result: the market's S and mean ΔAUC against the circular shifts of the
+    topology block in time (scripts/early_warning_circular.py)."""
+    import matplotlib.pyplot as plt
+
+    res = json.loads(Path("results/early_warning_circular.json").read_text())
+    shifted = [v for k, v in res["by shift"].items() if int(k) != 0]
+    panels = [
+        ("S", np.array([v["S"] for v in shifted]), res["S, unshifted"],
+         "S: decrease in balanced log-loss with topology added",
+         f"market: S = {res['S, unshifted']:+.3f}, p = {res['p']:.2f}"),
+        ("ΔAUC", np.array([v["dAUC"] for v in shifted]), res["dAUC, unshifted"],
+         "mean ΔAUC: with topology minus without",
+         f"market: ΔAUC = {res['dAUC, unshifted']:+.3f}".replace("-", "−")),
+    ]
+    style()
+    fig, axes = plt.subplots(1, 2, figsize=(11.5, 4.2), gridspec_kw={"wspace": 0.12})
+    for ax, (name, vals, at_market, xlabel, label) in zip(axes, panels):
+        ax.hist(vals, bins=22, color=FG_1, alpha=0.55, label=f"{len(vals)} shifts of the topology")
+        top = ax.get_ylim()[1]
+        ax.axvline(0, color=FG_1, lw=0.9, ls="--", alpha=0.7)
+        ax.axvline(at_market, color=CYAN, lw=2.0)
+        ax.annotate(label, xy=(at_market, top * 0.86), xytext=(at_market + 0.25 * np.ptp(vals), top * 0.86),
+                    va="center", fontsize=9, color=CYAN, fontweight="bold",
+                    arrowprops=dict(arrowstyle="->", color=CYAN, lw=1.2))
+        ax.set_ylim(0, top * 1.12)
+        ax.set_yticks([])
+        ax.set_xlabel(xlabel)
+        ax.set_title(f"{name} under the shifts", loc="left")
+        ax.legend(loc="upper right", bbox_to_anchor=(1.0, 0.76), fontsize=8.5)
+    fig.suptitle("A null built from the market: topology shifted in time gains more than the aligned one",
+                 x=0.06, ha="left", y=1.03, fontsize=13, fontweight="bold")
+    _save(fig, "early_warning_circular.png")
+
+
 FIGURES = {"pipeline": pipeline, "leakage": leakage, "calibration": calibration, "market": market,
            "power": power, "before_after": before_after, "rebound": rebound, "early_warning": early_warning,
-           "early_warning_diagnostics": early_warning_diagnostics}
+           "early_warning_diagnostics": early_warning_diagnostics, "early_warning_circular": early_warning_circular}
 
 
 if __name__ == "__main__":

@@ -25,9 +25,9 @@ on leakage-free folds, with every test fixed before the market data were used.
   (τ = 0.99); before the dot-com peak neither rises (Section 5).
 - **Study 2 — early warning,** pre-registered on 2026-11-24. The test has power (16 of 20 heavy-tailed
   synthetic markets; 4 needed), and on market data finds no evidence that topology adds early warning
-  to volatility and the correlation and covariance spectra (Monte Carlo p = 0.08). Unlike the
-  synthetic markets, the baselines rank the windows before a peak below calm ones (ROC-AUC 0.29)
-  (Section 6).
+  to volatility and the correlation and covariance spectra (Monte Carlo p = 0.08; against a null
+  built from the market itself, p = 0.97). Unlike the synthetic markets, the baselines rank the
+  windows before a peak below calm ones (ROC-AUC 0.29) (Section 6).
 
 ![The TDA pipeline on a calm and a crisis window](figures/pipeline.png)
 
@@ -371,6 +371,24 @@ as volatility does inside them; with every feature at the era level, topology st
 
 ![Why the baselines point the wrong way](figures/early_warning_diagnostics.png)
 
+### 6.6 · A null built from the market
+
+The synthetic null markets separate their regimes more easily than the market does (Section 6.4), so
+one more null was declared before it was computed (`scripts/early_warning_circular.py`): the topology
+block is shifted in time by k windows against the labels, the held-out blocks and the baselines (99
+shifts, 20 to 1 728 windows). Each shift keeps the distribution and the autocorrelation of the
+topology and breaks only its alignment with the labels (Figure 12).
+
+- The market's S (0.066, reproduced exactly without a shift) is exceeded in 96 of the 99 shifts:
+  p = 0.97. The gain is not unusual for topology with the market's own structure; the verdict of the
+  plan is unchanged.
+- Out of alignment, topology gains more: median S 0.15 (5–95 %: 0.07–0.32), and S > 0 in 98 of 99
+  shifts. A positive S on this market is therefore not by itself a sign of information. One
+  explanation, not tested here: with baselines that point the wrong way, any added block draws the
+  forest's predictions toward the middle.
+
+![A null built from the market](figures/early_warning_circular.png)
+
 ## 7 · Limitations
 
 - Few episodes: 5 counted crises in Study 1, 9 drawdowns in Study 2. The conclusions are qualitative.
@@ -404,6 +422,7 @@ python -m scripts.early_warning --market
 python -m scripts.early_warning --summarize
 python -m scripts.early_warning_rebound --data frozen   # after the result: long rebound
 python -m scripts.early_warning_era --data frozen       # after the result: era shift
+python -m scripts.early_warning_circular --data frozen  # after the result: circular shifts
 ```
 
 The frozen price files are not redistributed: `src.data.download_prices` downloads them, and the
@@ -436,6 +455,7 @@ ETFs need not match.
 │   ├── early_warning.py          # Study 2
 │   ├── early_warning_rebound.py  # Study 2 after the result: long rebound
 │   ├── early_warning_era.py      # Study 2 after the result: era shift
+│   ├── early_warning_circular.py # Study 2 after the result: circular shifts
 │   ├── plot_features.py          # features over time
 │   └── make_figures.py           # README figures
 ├── figures/                      # every figure of this README
