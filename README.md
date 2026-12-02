@@ -327,6 +327,50 @@ Reported, counting for nothing:
 - The test is powered for synthetic markets, so *no evidence* here is not proof that topology
   carries no early warning before real drawdowns.
 
+### 6.5 · Why the baselines point the wrong way
+
+Two hypotheses, each declared with its predictions before it was computed and run once on the frozen
+indices (`scripts/early_warning_rebound.py`, `scripts/early_warning_era.py`); neither changes the
+verdict (Figure 11).
+
+- **Long rebound.** On the synthetic markets the rebound lasts exactly the 120 trading days the
+  labels leave out; on the market, volatility stays high for longer. Prediction 1 holds: median
+  volatility 1.08 % for the negatives that end 120–250 trading days after a trough, 0.93 % for the
+  positives, 0.77 % for the other negatives. Prediction 2 fails: without those negatives in training,
+  the forest on the baselines moves from a mean ROC-AUC of 0.29 to 0.30 (0.5 needed). Only one
+  prediction holds, so nothing more is concluded.
+- **Era shift.** If the level of volatility shifted between eras more than it differs inside one,
+  removing it should make the forest rank the windows as volatility does inside each block. With
+  volatility divided by the median of its block, or by that of the year before, it does so in 4 and
+  3 of 9 blocks (8 and 7 needed): the hypothesis is wrong.
+- **What does not change.** With no model, volatility ranks the windows before a peak above the calm
+  ones in 5 of 9 episodes and below in 4; relative to the year before, 5 and 4 again, but only 3 of
+  the 5 are the same episodes. Before these nine peaks the market was not consistently calmer or more
+  agitated than in its calm windows.
+
+| Held-out drawdown (peak) | Volatility, no model | Forest on the baselines | Same, without the rebound negatives | Forest on volatility | Same, era level | Same, past year |
+|---|---|---|---|---|---|---|
+| 1998-07-17 | 0.786 | 0.294 | 0.368 | 0.311 | 0.625 | 0.446 |
+| 2000-03-24 | 0.868 | 0.257 | 0.294 | 0.187 | 0.647 | 0.270 |
+| 2007-10-09 | 0.899 | 0.236 | 0.263 | 0.292 | 0.311 | 0.380 |
+| 2010-04-23 | 0.009 | 0.674 | 0.658 | 0.427 | 0.594 | 0.306 |
+| 2011-04-29 | 0.627 | 0.693 | 0.651 | 0.639 | 0.623 | 0.559 |
+| 2018-09-20 | 0.313 | 0.124 | 0.090 | 0.316 | 0.503 | 0.558 |
+| 2020-02-19 | 0.000 | 0.054 | 0.022 | 0.249 | 0.966 | 0.530 |
+| 2022-01-03 | 0.291 | 0.090 | 0.107 | 0.282 | 0.581 | 0.287 |
+| 2025-02-19 | 0.697 | 0.179 | 0.263 | 0.368 | 0.526 | 0.420 |
+| Mean | – | 0.289 | 0.302 | 0.341 | 0.597 | 0.417 |
+
+*ROC-AUC on the held-out episode; forests averaged over 10 seeds. In the past-year column 1998 loses
+its first 50 windows, which have no year before them.*
+
+Reported, counting for nothing: the era level, a diagnosis that uses every window of the block,
+lifts the forest on volatility to a mean ROC-AUC of 0.60, above 0.5 in 8 of 9 blocks, without ranking
+as volatility does inside them; with every feature at the era level, topology still adds nothing
+(mean ΔAUC −0.034; ahead by more than its spread in 2 of 9 episodes).
+
+![Why the baselines point the wrong way](figures/early_warning_diagnostics.png)
+
 ## 7 · Limitations
 
 - Few episodes: 5 counted crises in Study 1, 9 drawdowns in Study 2. The conclusions are qualitative.
@@ -358,6 +402,8 @@ python -m scripts.gidea_katz
 python -m scripts.early_warning --worker 1 --of 6       # synthetic markets, one sixth of them
 python -m scripts.early_warning --market
 python -m scripts.early_warning --summarize
+python -m scripts.early_warning_rebound --data frozen   # after the result: long rebound
+python -m scripts.early_warning_era --data frozen       # after the result: era shift
 ```
 
 The frozen price files are not redistributed: `src.data.download_prices` downloads them, and the
@@ -388,6 +434,8 @@ ETFs need not match.
 │   ├── rebound_hypothesis.py     # 2008–09 and the 2020 rebound
 │   ├── gidea_katz.py             # replication
 │   ├── early_warning.py          # Study 2
+│   ├── early_warning_rebound.py  # Study 2 after the result: long rebound
+│   ├── early_warning_era.py      # Study 2 after the result: era shift
 │   ├── plot_features.py          # features over time
 │   └── make_figures.py           # README figures
 ├── figures/                      # every figure of this README
