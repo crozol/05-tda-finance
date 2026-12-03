@@ -21,9 +21,13 @@ Consequence. Every Vietoris-Rips diagram of the days is a function of the distan
 between them, that is of Z Z^T. Given the sample correlation spectrum, its law does not
 depend on mu or Sigma: if the days of each window are Gaussian, a regime that changes the
 mean, the volatility or the correlation reaches the topology only through the spectrum,
-and topology adds nothing to it. It can add something only through what the proposition
-assumes away: heavy tails, or days of one window that do not share a law (a regime
-change inside the window).
+and topology adds nothing to it. The proof uses only that the centred window's law is
+invariant under the rotations of R^n that fix the vector of ones (the days minus a common
+mean form a left-spherical matrix, Dawid 1977), so the same holds when the days are Gaussian
+given a mean and covariance shared by the whole window, even random ones: one random
+volatility per window makes the returns heavy-tailed and adds nothing beyond the spectrum.
+Topology can add something only when the days of one window do not share a scale or a
+law: independent heavy-tailed days, or a regime change inside the window.
 
 The check. For each window, a spectral surrogate replaces the frame V by a fresh uniform
 one and keeps the window's own spectrum. Under the proposition the window and its
@@ -32,7 +36,9 @@ their diagrams is symmetric about zero (Wilcoxon signed-rank test). Five synthet
 scenarios, 40-day windows of 7 assets as in the analysis plan: three Gaussian ones
 (calm; crisis with a negative mean; a random correlation matrix with unequal scales),
 where the test should find nothing, and two that break the assumptions (Student t with
-3 degrees of freedom, and a regime change halfway through the window), where it should.
+3 degrees of freedom, one scale per day, and a regime change halfway through the window),
+where it should. A scale shared by the whole window needs no scenario of its own: the
+standardisation divides it out exactly.
 
     python -m scripts.spectrum_check          # -> results/spectrum_check.json, figures/spectrum_check.png
 """

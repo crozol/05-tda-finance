@@ -12,10 +12,10 @@ on leakage-free folds, with every test fixed before the market data were used.
 
 - **Question.** Does the *shape* of a window of returns, measured with persistent homology, tell
   market regimes apart better than volatility and correlation, which a crisis also changes?
-- **Theory.** For Gaussian days, the topology of a standardised window depends on everything else
+- **Theory.** For Gaussian days, the topology of a standardised window sees the mean and covariance
   only through its sample correlation spectrum (Proposition 1, exact). Topology can add information
-  only through heavy tails or a regime change inside the window; spectral surrogates confirm both
-  sides (Section 3).
+  only when the days of a window do not share a scale or a law, as with independent heavy-tailed days
+  or a regime change inside the window; spectral surrogates confirm both sides (Section 3).
 - **Study 1 — crisis detection,** pre-registered. The success criterion is not met: adding topology
   helps in 2 of 5 held-out crises (4 needed). The test could say little: the features ignore the sign
   of the returns, the drawdown label does not, and inside the held-out crises even the baselines
@@ -116,14 +116,22 @@ AᵀA. The scales D of the standardisation are a function of AᵀA, and ZZᵀ = 
 eigenvalues of D^(−1/2)AᵀAD^(−1/2) = nR̂, with eigenvectors fixed by AᵀA; the uniform frame times
 them stays uniform. ∎
 
+The proof uses only that the law of the centred window is invariant under the rotations of ℝⁿ that
+fix the vector of ones. It therefore holds whenever the days minus a common mean form a
+left-spherical matrix (Dawid 1977): for instance Gaussian days whose mean and covariance are random
+but shared by the whole window, such as one random volatility per window, which makes the returns
+heavy-tailed.
+
 **Consequences.**
 
 - A Vietoris–Rips diagram depends only on the distances between days, a function of ZZᵀ. Given the
   sample correlation spectrum, its law does not depend on μ or Σ.
 - So if the days of each window are Gaussian, a regime that changes mean, volatility or correlation
   reaches the topology only through the spectrum, and the spectrum is the complete baseline.
-- Topology can add something only through what the proposition rules out: heavy tails, or days of
-  one window that do not share a law (a regime change inside the window).
+- Topology can add something only through what the proposition rules out: days of one window that
+  do not share a scale or a law, as with independent heavy-tailed days or a regime change inside the
+  window. Heavy tails from a scale shared by the whole window add nothing; in a standardised window
+  that scale divides out exactly.
 - For raw, unstandardised windows the same argument gives the covariance spectrum (Study 2).
 
 **Check** (`scripts/spectrum_check.py`, Figure 2). Each window gets a spectral surrogate: the same
@@ -135,7 +143,7 @@ differences of any statistic of their diagrams are symmetric about zero.
 | Gaussian, calm | 0.10 | 0.96 |
 | Gaussian, crisis with a negative mean | 0.38 | 0.33 |
 | Gaussian, random correlation, unequal scales | 0.38 | 0.99 |
-| Student t, 3 degrees of freedom | 5 × 10⁻¹⁴⁷ | 1 × 10⁻¹⁵⁷ |
+| Student t, 3 degrees of freedom, one scale per day | 5 × 10⁻¹⁴⁷ | 1 × 10⁻¹⁵⁷ |
 | Regime change halfway through the window | 2 × 10⁻⁵⁷ | 7 × 10⁻²⁸ |
 
 ![Spectral surrogate check](figures/spectrum_check.png)
@@ -474,6 +482,8 @@ ETFs need not match.
   *Discrete & Computational Geometry* 37(1), 103–120.
 - Cohen-Steiner, D., Edelsbrunner, H., Harer, J. & Mileyko, Y. (2010). Lipschitz functions have
   Lp-stable persistence. *Foundations of Computational Mathematics* 10(2), 127–139.
+- Dawid, A. P. (1977). Spherical matrix distributions and a multivariate model. *JRSS B* 39,
+  254–261.
 - Edelsbrunner, H. & Harer, J. (2010). *Computational Topology: An Introduction.* AMS.
 - Gidea, M. (2017). Topological data analysis of critical transitions in financial networks. In
   *NetSci-X 2017*, Springer Proceedings in Complexity, 47–59.
