@@ -61,10 +61,15 @@ def rolling_statistics(s: pd.Series) -> pd.DataFrame:
     })
 
 
+def before_event(stat: pd.Series, date: str) -> pd.Series:
+    """Last available observations strictly before the event, even on a non-trading day."""
+    return stat[stat.index < pd.Timestamp(date)].dropna().iloc[-BEFORE:]
+
+
 def kendall_before(stat: pd.Series, date: str) -> float:
     from scipy.stats import kendalltau
 
-    seg = stat[stat.index < pd.Timestamp(date)].dropna().iloc[-BEFORE:]
+    seg = before_event(stat, date)
     return float(kendalltau(np.arange(len(seg)), seg.to_numpy()).statistic)
 
 
@@ -120,7 +125,9 @@ def plot(res: dict, series: dict, out: str = "figures/gidea_katz.png") -> None:
     for crash, date in CRASHES.items():
         d = pd.Timestamp(date)
         ax.axvline(d, color=AMBER, lw=1)
-        ax.axvspan(s.index[s.index.get_indexer([d], method="nearest")[0] - BEFORE], d, color=AMBER, alpha=0.12, lw=0)
+        history = before_event(s["L1"], date)
+        if not history.empty:
+            ax.axvspan(history.index[0], d, color=AMBER, alpha=0.12, lw=0)
         ax.text(d, 1.02, f" {crash}", color=AMBER, fontsize=9, va="bottom")
     rho = res["windows"]["50"]["correlation with volatility (Spearman)"]["L1"]
     ax.set_title(f"Landscape norm and volatility (Spearman ρ = {rho:.2f}); the 250 days before each crash shaded",
